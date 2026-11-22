@@ -1,0 +1,2 @@
+-- Semillas de desarrollo.
+-- Se completará en la Fase 2 (Base de datos).

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
@@ -6,6 +8,20 @@ export default function Home() {
         Proyecto en fase de configuración. El catálogo estará disponible en una
         fase posterior.
       </p>
+      <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
+        <Link href="/register" className="font-medium text-zinc-900 underline">
+          Crear cuenta
+        </Link>
+        <Link href="/login" className="font-medium text-zinc-900 underline">
+          Iniciar sesión
+        </Link>
+        <Link href="/account" className="font-medium text-zinc-900 underline">
+          Mi cuenta
+        </Link>
+        <Link href="/admin" className="font-medium text-zinc-900 underline">
+          Administración
+        </Link>
+      </div>
     </main>
   );
 }

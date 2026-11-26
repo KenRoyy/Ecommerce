@@ -20,38 +20,30 @@ values
     '00000000-0000-0000-0000-000000000000',
     '11111111-1111-1111-1111-111111111111',
     'authenticated', 'authenticated', 'customer-a@test.local', now(),
-    '{"provider":"email","providers":["email"]}', '{}', now(), now()
+    '{"provider":"email","providers":["email"]}',
+    '{"full_name":"Cliente A","phone":"+573001112233"}', now(), now()
   ),
   (
     '00000000-0000-0000-0000-000000000000',
     '22222222-2222-2222-2222-222222222222',
     'authenticated', 'authenticated', 'customer-b@test.local', now(),
-    '{"provider":"email","providers":["email"]}', '{}', now(), now()
+    '{"provider":"email","providers":["email"]}',
+    '{"full_name":"Cliente B","phone":"+573004445566"}', now(), now()
   ),
   (
     '00000000-0000-0000-0000-000000000000',
     '33333333-3333-3333-3333-333333333333',
     'authenticated', 'authenticated', 'admin@test.local', now(),
-    '{"provider":"email","providers":["email"]}', '{}', now(), now()
+    '{"provider":"email","providers":["email"]}',
+    '{"full_name":"Administrador","phone":"+573007778899"}', now(), now()
   );
 
-insert into public.profiles (id, full_name)
-values
-  ('11111111-1111-1111-1111-111111111111', 'Cliente A'),
-  ('22222222-2222-2222-2222-222222222222', 'Cliente B'),
-  ('33333333-3333-3333-3333-333333333333', 'Administrador');
-
-insert into public.user_roles (user_id, role_id)
-select '11111111-1111-1111-1111-111111111111'::uuid, id
-from public.roles where name = 'customer';
-
-insert into public.user_roles (user_id, role_id)
-select '22222222-2222-2222-2222-222222222222'::uuid, id
-from public.roles where name = 'customer';
-
+-- El trigger on_auth_user_created crea los perfiles y asigna customer.
+-- El rol admin se asigna manualmente para la prueba.
 insert into public.user_roles (user_id, role_id)
 select '33333333-3333-3333-3333-333333333333'::uuid, id
-from public.roles where name = 'admin';
+from public.roles where name = 'admin'
+on conflict (user_id, role_id) do nothing;
 
 insert into public.categories (id, name, slug, is_active)
 values

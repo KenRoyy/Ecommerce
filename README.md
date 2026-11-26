@@ -63,6 +63,45 @@ Las migraciones están en `supabase/migrations` y se aplican en orden. No se
 modifica la base de datos manualmente: todo cambio estructural debe quedar en
 una migración versionada.
 
+## Autenticación (Fase 3)
+
+La aplicación usa Supabase Auth con correo y contraseña.
+
+- Los formularios y las protecciones de rutas se implementan en el servidor.
+- El trigger `on_auth_user_created` crea el perfil y asigna el rol `customer`.
+- Las rutas privadas (`/account`, `/admin`) se validan con `requireUser` y
+  `requireAdmin` en el servidor.
+- El proxy de Next.js (`src/proxy.ts`) refresca la sesión y redirige las rutas
+  privadas no autenticadas.
+
+Variables de entorno para desarrollo local:
+
+```bash
+cp .env.example .env.local
+# o, para desarrollo local:
+# NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+# NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable local>
+# SUPABASE_SERVICE_ROLE_KEY=<secret local>
+# NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+Para desarrollo local se recomienda usar `.env.development.local`; en producción
+deben configurarse las variables reales sin exponer secretos.
+
+### Asignación manual de administrador
+
+El primer administrador no debe asignarse mediante registro público. Tras el
+registro de `davidcocoj@gmail.com`, ejecutar manualmente en SQL:
+
+```sql
+insert into public.user_roles (user_id, role_id)
+select u.id, r.id
+from auth.users u
+join public.roles r on r.name = 'admin'
+where u.email = 'davidcocoj@gmail.com'
+on conflict (user_id, role_id) do nothing;
+```
+
 ## Estructura
 
 ```text
@@ -84,6 +123,7 @@ tests/            Pruebas de la aplicación
 ## Estado
 
 - Fase 1 (Configuración del proyecto): completada.
-- Fase 2 (Base de datos): en desarrollo.
+- Fase 2 (Base de datos): completada.
+- Fase 3 (Autenticación): en desarrollo.
 
 Las fases siguientes se desarrollan de forma incremental según el SDD.

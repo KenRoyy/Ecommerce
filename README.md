@@ -46,6 +46,23 @@ en [AGENTS.md](./AGENTS.md).
 | `npm run lint`      | Análisis con ESLint                  |
 | `npm run typecheck` | Verificación de tipos con TypeScript |
 
+## Base de datos local
+
+La base de datos se desarrolla con Supabase local, que requiere Docker Desktop
+en ejecución. La CLI se usa mediante `npx`, sin añadir dependencias al proyecto.
+
+| Comando                     | Descripción                                      |
+| --------------------------- | ------------------------------------------------ |
+| `npx supabase start`        | Levanta PostgreSQL, Auth, Storage y Studio local |
+| `npx supabase status`       | Muestra URLs y claves del entorno local          |
+| `npx supabase db reset`     | Reconstruye la base y aplica migraciones y seed  |
+| `npx supabase test db`      | Ejecuta las pruebas SQL de `supabase/tests`      |
+| `npx supabase stop`         | Detiene los contenedores                         |
+
+Las migraciones están en `supabase/migrations` y se aplican en orden. No se
+modifica la base de datos manualmente: todo cambio estructural debe quedar en
+una migración versionada.
+
 ## Estructura
 
 ```text
@@ -66,5 +83,7 @@ tests/            Pruebas de la aplicación
 
 ## Estado
 
-Fase 1 (Configuración del proyecto) completada. Las fases siguientes se
-desarrollan de forma incremental según el SDD.
+- Fase 1 (Configuración del proyecto): completada.
+- Fase 2 (Base de datos): en desarrollo.
+
+Las fases siguientes se desarrollan de forma incremental según el SDD.

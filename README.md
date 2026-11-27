@@ -69,8 +69,8 @@ La aplicación usa Supabase Auth con correo y contraseña.
 
 - Los formularios y las protecciones de rutas se implementan en el servidor.
 - El trigger `on_auth_user_created` crea el perfil y asigna el rol `customer`.
-- Las rutas privadas (`/account`, `/admin`) se validan con `requireUser` y
-  `requireAdmin` en el servidor.
+- Las rutas privadas (`/account`, `/admin`, `/cart`) se validan con `requireUser`
+  y `requireAdmin` en el servidor.
 - El proxy de Next.js (`src/proxy.ts`) refresca la sesión y redirige las rutas
   privadas no autenticadas.
 
@@ -109,6 +109,16 @@ on conflict (user_id, role_id) do nothing;
 - `/categories` lista las categorías activas.
 - `/admin/products` lista los productos visibles para administradores.
 
+## Carrito (Fase 5)
+
+- `/cart` requiere sesión y muestra los artículos del usuario autenticado.
+- El detalle de producto permite agregar unidades al carrito.
+- La cantidad se valida en el servidor y se contrasta con el inventario.
+- Las políticas RLS impiden escribir en carritos ajenos, agregar productos
+  inactivos o superar la disponibilidad.
+- Los subtotales y el total se calculan en el servidor con los precios actuales;
+  el pedido volverá a validar precios y existencias en la siguiente fase.
+
 ## Estructura
 
 ```text
@@ -133,5 +143,6 @@ tests/            Pruebas de la aplicación
 - Fase 2 (Base de datos): completada.
 - Fase 3 (Autenticación): completada.
 - Fase 4 (Catálogo): completada.
+- Fase 5 (Carrito): completada.
 
 Las fases siguientes se desarrollan de forma incremental según el SDD.

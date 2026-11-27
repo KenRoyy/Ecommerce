@@ -23,9 +23,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   return (
     <main className="flex flex-1 flex-col gap-8 px-6 py-16">
       <div className="mx-auto w-full max-w-6xl space-y-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">Catálogo</h1>
-          <p className="text-zinc-600">Productos activos disponibles para compra.</p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-2">
+            <h1 className="text-3xl font-semibold tracking-tight">Catálogo</h1>
+            <p className="text-zinc-600">Productos activos disponibles para compra.</p>
+          </div>
+          <Link href="/cart" className="text-sm font-medium text-zinc-900 underline">
+            Ver carrito
+          </Link>
         </div>
 
         <nav aria-label="Categorías" className="flex flex-wrap gap-2">

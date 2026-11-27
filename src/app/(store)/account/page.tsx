@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "@/features/auth/components/logout-button";
@@ -61,6 +62,9 @@ export default async function AccountPage() {
             ? roleNames.join(", ")
             : "customer"}
         </p>
+        <Link href="/cart" className="mt-4 inline-block text-sm font-medium text-zinc-900 underline">
+          Mi carrito
+        </Link>
         <LogoutButton />
       </div>
     </main>

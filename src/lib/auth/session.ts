@@ -12,7 +12,14 @@ export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const { data, error } = await supabase.auth.getUser();
 
   if (error) {
-    console.error("No se pudo obtener la sesión", error.message);
+    const isMissingSession =
+      error.name === "AuthSessionMissingError" ||
+      error.message === "Auth session missing!";
+
+    if (!isMissingSession) {
+      console.error("No se pudo obtener la sesión", error.message);
+    }
+
     return null;
   }
 

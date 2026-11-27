@@ -61,12 +61,18 @@ values
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2',
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1',
     'Producto inactivo', 'producto-inactivo', 2000.00, false
+  ),
+  (
+    'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3',
+    'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1',
+    'Producto activo 2', 'producto-activo-2', 1500.00, true
   );
 
 insert into public.inventory (product_id, quantity_available)
 values
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', 10),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', 5);
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', 5),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3', 5);
 
 insert into public.carts (id, user_id)
 values
@@ -259,7 +265,7 @@ set local request.jwt.claims = '{"role":"anon"}';
 set local role anon;
 
 select is(
-  (select count(*) from public.products), 1::bigint,
+  (select count(*) from public.products), 2::bigint,
   'anónimo solo ve productos activos'
 );
 
@@ -269,7 +275,7 @@ select is(
 );
 
 select is(
-  (select count(*) from public.inventory), 1::bigint,
+  (select count(*) from public.inventory), 2::bigint,
   'anónimo solo ve inventario de productos activos'
 );
 
@@ -372,7 +378,7 @@ select throws_ok(
 select lives_ok(
   $$ insert into public.cart_items (cart_id, product_id, quantity)
      values ('cccccccc-cccc-cccc-cccc-ccccccccccc1',
-             'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', 1) $$,
+             'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3', 1) $$,
   'cliente A puede agregar un producto a su propio carrito'
 );
 

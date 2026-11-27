@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { CatalogProduct } from "@/services/product-service";
+import { formatCop } from "@/lib/utils/currency";
 
 type ProductCardProps = {
   product: CatalogProduct;
@@ -31,13 +33,19 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
           {product.is_active ? "Activo" : "Inactivo"}
         </p>
-        <h2 className="text-lg font-semibold text-zinc-900">{product.name}</h2>
+        {product.is_active ? (
+          <Link
+            href={`/products/${product.slug}`}
+            className="block text-lg font-semibold text-zinc-900 underline"
+          >
+            {product.name}
+          </Link>
+        ) : (
+          <h2 className="text-lg font-semibold text-zinc-900">{product.name}</h2>
+        )}
         <p className="text-sm text-zinc-600">{product.description}</p>
         <p className="text-base font-semibold text-zinc-900">
-          {new Intl.NumberFormat("es-CO", {
-            style: "currency",
-            currency: "COP",
-          }).format(product.price)}
+          {formatCop(product.price)}
         </p>
         <p
           className={`text-sm ${product.quantity_available === 0 ? "text-red-600" : "text-emerald-700"}`}

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { getCurrentUser } from "@/lib/auth/session";
+import { formatCop } from "@/lib/utils/currency";
+import { AddToCartForm } from "@/features/cart/components/add-to-cart-form";
 import { getPublicProductBySlug } from "@/services/product-service";
 
 export const metadata: Metadata = {
@@ -16,6 +20,7 @@ type ProductPageProps = {
 };
 
 export default async function ProductPage({ params }: ProductPageProps) {
+  await connection();
   const { slug } = await params;
   const product = await getPublicProductBySlug(slug);
 
@@ -23,10 +28,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const formattedPrice = new Intl.NumberFormat("es-CO", {
-    style: "currency",
-    currency: "COP",
-  }).format(product.price);
+  const user = await getCurrentUser();
+  const formattedPrice = formatCop(product.price);
 
   const availability =
     product.quantity_available === null
@@ -70,6 +73,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
             >
               {availability}
             </p>
+
+            {user ? (
+              <div className="border-t border-zinc-200 pt-4">
+                <AddToCartForm
+                  productId={product.id}
+                  maxQuantity={product.quantity_available}
+                />
+              </div>
+            ) : (
+              <Link
+                href={`/login?next=${encodeURIComponent(`/products/${product.slug}`)}`}
+                className="inline-block text-sm font-medium text-zinc-900 underline"
+              >
+                Inicia sesión para agregar al carrito
+              </Link>
+            )}
           </div>
         </div>
       </div>

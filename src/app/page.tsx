@@ -18,6 +18,12 @@ export default function Home() {
         <Link href="/account" className="font-medium text-zinc-900 underline">
           Mi cuenta
         </Link>
+        <Link href="/products" className="font-medium text-zinc-900 underline">
+          Catálogo
+        </Link>
+        <Link href="/categories" className="font-medium text-zinc-900 underline">
+          Categorías
+        </Link>
         <Link href="/admin" className="font-medium text-zinc-900 underline">
           Administración
         </Link>

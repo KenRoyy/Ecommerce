@@ -102,6 +102,13 @@ where u.email = 'davidcocoj@gmail.com'
 on conflict (user_id, role_id) do nothing;
 ```
 
+## Catálogo (Fase 4)
+
+- `/products` lista los productos activos y permite filtrar por categoría.
+- `/products/[slug]` muestra el detalle del producto activo.
+- `/categories` lista las categorías activas.
+- `/admin/products` lista los productos visibles para administradores.
+
 ## Estructura
 
 ```text
@@ -124,6 +131,7 @@ tests/            Pruebas de la aplicación
 
 - Fase 1 (Configuración del proyecto): completada.
 - Fase 2 (Base de datos): completada.
-- Fase 3 (Autenticación): en desarrollo.
+- Fase 3 (Autenticación): completada.
+- Fase 4 (Catálogo): completada.
 
 Las fases siguientes se desarrollan de forma incremental según el SDD.

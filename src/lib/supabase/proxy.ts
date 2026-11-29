@@ -42,7 +42,8 @@ export async function updateSession(request: NextRequest) {
   const isProtectedRoute =
     pathname.startsWith("/account") ||
     pathname.startsWith("/admin") ||
-    pathname.startsWith("/cart");
+    pathname.startsWith("/cart") ||
+    pathname.startsWith("/orders");
   const isAuthRoute = pathname === "/login" || pathname === "/register";
 
   if (!user && isProtectedRoute) {

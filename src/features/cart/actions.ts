@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/session";
-import { isValidUuid, validateCartQuantity } from "@/lib/validations/cart";
+import { validateCartQuantity } from "@/lib/validations/cart";
+import { isValidUuid } from "@/lib/validations/uuid";
 import {
   addProductToCart,
   CartError,

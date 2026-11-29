@@ -245,9 +245,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            "create_order_from_cart":
+{ Args: { "p_idempotency_key": string }; Returns: string
+                           },
             "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
-                           }
+                           },
           }
           Enums: {
             [_ in never]: never

@@ -69,8 +69,8 @@ La aplicación usa Supabase Auth con correo y contraseña.
 
 - Los formularios y las protecciones de rutas se implementan en el servidor.
 - El trigger `on_auth_user_created` crea el perfil y asigna el rol `customer`.
-- Las rutas privadas (`/account`, `/admin`, `/cart`) se validan con `requireUser`
-  y `requireAdmin` en el servidor.
+- Las rutas privadas (`/account`, `/admin`, `/cart`, `/orders`) se validan con
+  `requireUser` y `requireAdmin` en el servidor.
 - El proxy de Next.js (`src/proxy.ts`) refresca la sesión y redirige las rutas
   privadas no autenticadas.
 
@@ -119,6 +119,20 @@ on conflict (user_id, role_id) do nothing;
 - Los subtotales y el total se calculan en el servidor con los precios actuales;
   el pedido volverá a validar precios y existencias en la siguiente fase.
 
+## Pedidos (Fase 6)
+
+- `/cart` permite confirmar un pedido cuando todos los artículos están disponibles.
+- La creación se ejecuta en la función PostgreSQL `create_order_from_cart`.
+- El inventario se descuenta de forma transaccional al crear el pedido.
+- Los pedidos guardan los nombres y precios históricos de los productos.
+- El total se calcula en el servidor a partir de los precios de la base de datos.
+- La idempotencia se aplica con una clave única por usuario y por operación.
+- `/orders` lista los pedidos del usuario y `/orders/[id]` muestra su detalle.
+- Los pedidos se crean en estado `pending`; la confirmación del pago corresponde
+  a la fase de pagos.
+- La liberación de inventario para pedidos cancelados o pagos rechazados se
+  implementará en la fase de pagos.
+
 ## Estructura
 
 ```text
@@ -144,5 +158,7 @@ tests/            Pruebas de la aplicación
 - Fase 3 (Autenticación): completada.
 - Fase 4 (Catálogo): completada.
 - Fase 5 (Carrito): completada.
+- Fase 6 (Pedidos): completada en local; pendiente de validación visual en
+  navegador y de despliegue.
 
 Las fases siguientes se desarrollan de forma incremental según el SDD.

@@ -6,6 +6,7 @@ import { formatCop } from "@/lib/utils/currency";
 import { getCart } from "@/services/cart-service";
 import type { CartSummary } from "@/services/cart-service";
 import { CartItemControls } from "@/features/cart/components/cart-item-controls";
+import { CheckoutForm } from "@/features/orders/components/checkout-form";
 
 export const metadata: Metadata = {
   title: "Carrito",
@@ -54,6 +55,10 @@ export default async function CartPage() {
       </main>
     );
   }
+
+  const checkoutDisabled = cart.items.some(
+    (item) => !item.isAvailable || !item.hasEnoughStock,
+  );
 
   return (
     <main className="flex flex-1 flex-col items-center px-6 py-16">
@@ -131,9 +136,14 @@ export default async function CartPage() {
             </p>
           </div>
           <p className="mt-2 text-sm text-zinc-600">
-            Los precios se verifican nuevamente en el servidor al crear el pedido.
+            Los precios se verifican nuevamente en el servidor al crear el
+            pedido.
           </p>
         </div>
+
+        {cart.cartId ? (
+          <CheckoutForm idempotencyKey={cart.cartId} disabled={checkoutDisabled} />
+        ) : null}
       </div>
     </main>
   );

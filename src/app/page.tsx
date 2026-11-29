@@ -27,6 +27,9 @@ export default function Home() {
         <Link href="/cart" className="font-medium text-zinc-900 underline">
           Carrito
         </Link>
+        <Link href="/orders" className="font-medium text-zinc-900 underline">
+          Mis pedidos
+        </Link>
         <Link href="/admin" className="font-medium text-zinc-900 underline">
           Administración
         </Link>

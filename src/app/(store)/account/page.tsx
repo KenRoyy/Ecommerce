@@ -65,6 +65,12 @@ export default async function AccountPage() {
         <Link href="/cart" className="mt-4 inline-block text-sm font-medium text-zinc-900 underline">
           Mi carrito
         </Link>
+        <Link
+          href="/orders"
+          className="mt-4 inline-block text-sm font-medium text-zinc-900 underline"
+        >
+          Mis pedidos
+        </Link>
         <LogoutButton />
       </div>
     </main>

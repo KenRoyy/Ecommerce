@@ -14,8 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tienda Online",
-  description: "Tienda online de productos físicos",
+  title: {
+    default: "Tienda Online",
+    template: "%s | Tienda Online",
+  },
+  description:
+    "Tienda online de productos físicos. Explora el catálogo, revisa la disponibilidad y gestiona tus compras.",
 };
 
 export default function RootLayout({

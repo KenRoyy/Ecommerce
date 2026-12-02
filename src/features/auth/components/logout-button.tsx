@@ -7,7 +7,7 @@ export function LogoutButton() {
     <form action={logoutAction} className="mt-6">
       <button
         type="submit"
-        className="w-full rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+        className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
       >
         Cerrar sesión
       </button>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { CartIcon, CheckIcon } from "@/components/ui/icons";
 import { addToCartAction } from "../actions";
 import { initialCartState } from "../types";
 
@@ -18,34 +19,37 @@ export function AddToCartForm({ productId, maxQuantity }: AddToCartFormProps) {
   const outOfStock = maxQuantity === null || maxQuantity <= 0;
 
   return (
-    <form action={formAction} className="space-y-3">
+    <form action={formAction} className="space-y-4">
       <input type="hidden" name="productId" value={productId} />
 
       <div>
         <label
           htmlFor={`quantity-${productId}`}
-          className="block text-sm font-medium text-zinc-700"
+          className="block text-sm font-semibold text-slate-700"
         >
           Cantidad
         </label>
-        <input
-          id={`quantity-${productId}`}
-          name="quantity"
-          type="number"
-          min={1}
-          max={maxQuantity ?? undefined}
-          defaultValue={1}
-          required
-          disabled={outOfStock || pending}
-          className="mt-1 w-28 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 disabled:cursor-not-allowed disabled:bg-zinc-100"
-        />
-        {maxQuantity !== null && maxQuantity > 0 ? (
-          <p className="mt-1 text-xs text-zinc-500">
-            Disponibles: {maxQuantity}
-          </p>
-        ) : null}
+        <div className="mt-2 flex items-center gap-3">
+          <input
+            id={`quantity-${productId}`}
+            name="quantity"
+            type="number"
+            min={1}
+            max={maxQuantity ?? undefined}
+            defaultValue={1}
+            required
+            disabled={outOfStock || pending}
+            className="w-24 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-slate-100"
+          />
+          {maxQuantity !== null && maxQuantity > 0 ? (
+            <p className="text-sm text-slate-500">
+              {maxQuantity} {maxQuantity === 1 ? "unidad" : "unidades"}{" "}
+              disponibles
+            </p>
+          ) : null}
+        </div>
         {state.fieldErrors?.quantity ? (
-          <p className="mt-1 text-sm text-red-600" role="alert">
+          <p className="mt-2 text-sm text-red-600" role="alert">
             {state.fieldErrors.quantity}
           </p>
         ) : null}
@@ -54,21 +58,27 @@ export function AddToCartForm({ productId, maxQuantity }: AddToCartFormProps) {
       <button
         type="submit"
         disabled={outOfStock || pending}
-        className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
-        {pending ? "Agregando..." : outOfStock ? "Sin existencias" : "Agregar al carrito"}
+        <CartIcon className="h-5 w-5" />
+        {pending
+          ? "Agregando..."
+          : outOfStock
+            ? "Sin existencias"
+            : "Agregar al carrito"}
       </button>
 
       {state.status === "error" && state.message ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
           {state.message}
         </p>
       ) : null}
 
       {state.status === "success" && state.message ? (
-        <p className="text-sm text-emerald-700">
-          {state.message}{" "}
-          <Link href="/cart" className="font-medium underline">
+        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          <CheckIcon className="h-4 w-4" />
+          {state.message}
+          <Link href="/cart" className="font-semibold underline">
             Ver carrito
           </Link>
         </p>

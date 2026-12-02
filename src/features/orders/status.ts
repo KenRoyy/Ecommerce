@@ -8,10 +8,11 @@ const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  confirmed: "bg-emerald-100 text-emerald-800",
-  cancelled: "bg-red-100 text-red-800",
-  refunded: "bg-zinc-100 text-zinc-700",
+  pending: "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200",
+  confirmed:
+    "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200",
+  cancelled: "bg-red-50 text-red-700 ring-1 ring-inset ring-red-200",
+  refunded: "bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200",
 };
 
 export function getOrderStatusLabel(status: OrderStatus): string {

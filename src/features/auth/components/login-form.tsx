@@ -16,9 +16,18 @@ export function LoginForm({ next }: LoginFormProps) {
   const errorMessage = state.status === "error" ? state.message : undefined;
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-950">
+          Iniciar sesión
+        </h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Ingresa con tu correo y contraseña para continuar.
+        </p>
+      </div>
+
       {state.status === "error" && errorMessage ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
           {errorMessage}
         </p>
       ) : null}
@@ -51,14 +60,14 @@ export function LoginForm({ next }: LoginFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         {pending ? "Ingresando..." : "Iniciar sesión"}
       </button>
 
-      <p className="text-center text-sm text-zinc-600">
+      <p className="border-t border-slate-200 pt-4 text-center text-sm text-slate-600">
         ¿No tienes una cuenta?{" "}
-        <Link href="/register" className="font-medium text-zinc-900 underline">
+        <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">
           Regístrate
         </Link>
       </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { ArrowRightIcon, ShieldCheckIcon } from "@/components/ui/icons";
 import { createOrderAction } from "../actions";
 import { initialOrderState } from "../types";
 
@@ -25,19 +26,26 @@ export function CheckoutForm({
       <button
         type="submit"
         disabled={disabled || pending}
-        className="w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         {pending ? "Creando pedido..." : "Confirmar pedido"}
+        <ArrowRightIcon className="h-4 w-4" />
       </button>
 
       {disabled ? (
-        <p className="text-sm text-zinc-600">
+        <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">
           Revisa las disponibilidades antes de confirmar el pedido.
         </p>
-      ) : null}
+      ) : (
+        <p className="flex items-start gap-2 text-xs leading-5 text-slate-500">
+          <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+          El pedido se crea con los precios y existencias verificados en el
+          servidor.
+        </p>
+      )}
 
       {state.status === "error" && state.message ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
           {state.message}
         </p>
       ) : null}

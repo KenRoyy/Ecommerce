@@ -20,6 +20,8 @@ export type CatalogCategory = {
   description: string | null;
 };
 
+export type CatalogSort = "name" | "price_asc" | "price_desc";
+
 export async function listCategories(includeInactive = false): Promise<CatalogCategory[]> {
   const supabase = await createClient();
   let query = supabase.from("categories").select("id, name, slug, description");
@@ -45,6 +47,8 @@ export async function listCategories(includeInactive = false): Promise<CatalogCa
 export async function listProducts(options: {
   categorySlug?: string;
   includeInactive?: boolean;
+  search?: string;
+  sort?: CatalogSort;
 } = {}): Promise<CatalogProduct[]> {
   const supabase = await createClient();
   let query = supabase
@@ -55,7 +59,25 @@ export async function listProducts(options: {
     query = query.eq("is_active", true);
   }
 
-  const { data, error } = await query.order("name", { ascending: true });
+  const search = options.search?.trim().slice(0, 80);
+
+  if (search) {
+    query = query.ilike("name", `%${search}%`);
+  }
+
+  if (options.sort === "price_asc") {
+    query = query
+      .order("price", { ascending: true })
+      .order("name", { ascending: true });
+  } else if (options.sort === "price_desc") {
+    query = query
+      .order("price", { ascending: false })
+      .order("name", { ascending: true });
+  } else {
+    query = query.order("name", { ascending: true });
+  }
+
+  const { data, error } = await query;
 
   if (error) {
     throw new Error("No se pudo cargar el catálogo.");
